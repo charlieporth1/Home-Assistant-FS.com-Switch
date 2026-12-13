@@ -1,0 +1,66 @@
+title: FS.com Switches
+views:
+  - title: Switch Rack & Control
+    path: overview
+    icon: mdi:switch
+    type: panel
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: custom:fs-switch-card
+            title: FS.com Switch Rack Manager
+            show_ports: true
+            show_bandwidth: true
+            show_settings: true
+
+  - title: Multi-Switch Telemetry
+    path: telemetry
+    icon: mdi:chart-areaspline
+    cards:
+      - type: markdown
+        title: FS.com Switch Fleet Overview
+        content: |
+          Use the **Switch Rack & Control** view to interactively toggle ports, toggle PoE, inspect per-port bandwidth, view settings, save configuration, and reboot switches.
+          Add additional switches under **Settings → Devices & Services → Add Integration → FS.com Switch**.
+          Duplicate the cards below and update entity IDs to pin multiple switches side-by-side.
+
+      - type: custom:fs-switch-card
+        title: Primary FS.com S3900 Switch
+
+      - type: history-graph
+        title: Total Bandwidth (Mbps)
+        hours_to_show: 12
+        entities:
+          - entity: sensor.fs_s3900_switch_total_bandwidth
+            name: Total
+          - entity: sensor.fs_s3900_switch_total_rx_bandwidth
+            name: RX
+          - entity: sensor.fs_s3900_switch_total_tx_bandwidth
+            name: TX
+
+      - type: history-graph
+        title: CPU, RAM & Disk Utilization (%)
+        hours_to_show: 12
+        entities:
+          - entity: sensor.fs_s3900_switch_cpu_usage
+            name: CPU
+          - entity: sensor.fs_s3900_switch_memory_usage
+            name: RAM
+          - entity: sensor.fs_s3900_switch_disk_usage
+            name: Disk / Flash
+
+      - type: entities
+        title: Power, Environment & Controls
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.fs_s3900_switch_online
+          - entity: sensor.fs_s3900_switch_power_usage
+          - entity: sensor.fs_s3900_switch_poe_power_usage
+          - entity: sensor.fs_s3900_switch_temperature
+          - entity: sensor.fs_s3900_switch_active_ports
+          - entity: sensor.fs_s3900_switch_total_errors
+          - entity: sensor.fs_s3900_switch_uptime
+          - entity: sensor.fs_s3900_switch_settings
+          - entity: button.fs_s3900_switch_refresh_stats
+          - entity: button.fs_s3900_switch_save_configuration
+          - entity: button.fs_s3900_switch_reboot_switch

@@ -1,0 +1,30 @@
+Can you make a custom plugin for home assistant?
+Make it in this dir.
+I also want you to write a README.md and a AI-Changelog.md in this dir
+you should deploy on max-ubuntu-server to test
+Prompt me for max-ubuntu-servers creds if you don't have them
+max-ubuntu-server is accable via tailscale
+I want this plugin to work with fs.com switches
+I want this plugin to have the abitlity to 
+toggle poe ports
+toggle port
+view ports bandwidth
+view switch settings.
+view total switch bandwidth
+view switch power usage
+view switch cpu, ram and disk ussage
+reboot switch
+view switch stats
+create a dashboard for switches switch
+create a card for switchhes
+THis plugin should be able to add more than one switch
+I want this plugin to work with fs.com s3900 switches
+
+# Secondary
+
+
+pubish git resullts and comments  
+
+## 
+# agy   --dangerously-skip-permissions
+# agy --conversation=46674561-5d61-4d30-91bd-28c04d5b16e7

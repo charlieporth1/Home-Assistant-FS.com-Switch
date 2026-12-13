@@ -1,0 +1,11 @@
+{
+  "domain": "fs_switch",
+  "name": "FS.com Switch",
+  "codeowners": ["@charlieporth"],
+  "config_flow": true,
+  "documentation": "https://github.com/charlieporth/ha-fs.com-switch",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/charlieporth/ha-fs.com-switch/issues",
+  "requirements": ["asyncssh>=2.14.0"],
+  "version": "1.0.0"
+}

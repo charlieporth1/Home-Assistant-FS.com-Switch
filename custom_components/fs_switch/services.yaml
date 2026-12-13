@@ -1,0 +1,82 @@
+set_port:
+  name: Toggle Switch Port
+  description: Administratively enable (no shutdown) or disable (shutdown) a switch port.
+  fields:
+    entry_id:
+      name: Switch Entry ID
+      description: Config entry ID of the target FS.com switch (optional if only one switch is configured).
+      selector:
+        text:
+    port:
+      name: Port Name
+      description: Full interface name on the switch (e.g., "Ethernet 1/1" or "TenGigabitEthernet 1/1").
+      required: true
+      example: "Ethernet 1/1"
+      selector:
+        text:
+    enabled:
+      name: Enabled
+      description: True to bring the port up (no shutdown), False to shut it down.
+      required: true
+      selector:
+        boolean:
+
+set_poe:
+  name: Toggle Port PoE
+  description: Enable or disable Power over Ethernet (PoE) on a PoE-capable switch port.
+  fields:
+    entry_id:
+      name: Switch Entry ID
+      description: Config entry ID of the target FS.com switch (optional if only one switch is configured).
+      selector:
+        text:
+    port:
+      name: Port Name
+      description: Full interface name on the switch (e.g., "Ethernet 1/2").
+      required: true
+      example: "Ethernet 1/2"
+      selector:
+        text:
+    enabled:
+      name: PoE Enabled
+      description: True to enable PoE, False to disable PoE on the port.
+      required: true
+      selector:
+        boolean:
+
+reboot:
+  name: Reboot Switch
+  description: Reboot an FS.com switch immediately.
+  fields:
+    entry_id:
+      name: Switch Entry ID
+      description: Config entry ID of the target FS.com switch (optional if only one switch is configured).
+      selector:
+        text:
+
+save_config:
+  name: Save Switch Configuration
+  description: Save the running configuration to startup-config (write / write memory).
+  fields:
+    entry_id:
+      name: Switch Entry ID
+      description: Config entry ID of the target FS.com switch (optional if only one switch is configured).
+      selector:
+        text:
+
+run_command:
+  name: Run CLI Command
+  description: Execute a privileged EXEC CLI command on an FS.com switch and return its output.
+  fields:
+    entry_id:
+      name: Switch Entry ID
+      description: Config entry ID of the target FS.com switch (optional if only one switch is configured).
+      selector:
+        text:
+    command:
+      name: CLI Command
+      description: FSOS CLI command to execute (e.g., "show version", "show vlan", "show mac address-table").
+      required: true
+      example: "show version"
+      selector:
+        text:

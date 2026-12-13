@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add FS.com Switch",
+        "description": "Connect to an FS.com switch (S3900 / FSOS) via SSH, or enable Demo Mode to test without live hardware. You can add multiple switches.",
+        "data": {
+          "name": "Switch Name",
+          "host": "Host / IP Address",
+          "port": "SSH Port",
+          "username": "Username",
+          "password": "Password",
+          "enable_password": "Enable Password (optional)",
+          "scan_interval": "Polling Interval (seconds)",
+          "poe_syntax": "PoE CLI Syntax",
+          "auto_save": "Auto-save config after port/PoE changes",
+          "demo_mode": "Demo / Simulator Mode (no live switch required)",
+          "demo_model": "Demo Switch Model"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the FS.com switch via SSH. Check IP, SSH port, and that `ip ssh server enable` is active.",
+      "invalid_auth": "Authentication failed. Check username, password, and enable password."
+    },
+    "abort": {
+      "already_configured": "This FS.com switch is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FS.com Switch Options",
+        "data": {
+          "scan_interval": "Polling Interval (seconds)",
+          "timeout": "SSH Command Timeout (seconds)",
+          "poe_syntax": "PoE CLI Syntax",
+          "auto_save": "Auto-save config after port/PoE changes"
+        }
+      }
+    }
+  }
+}
